@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINUS Sports Facility Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="loginScreen" class="login-screen">
+    <section class="login-brand">
+      <div class="brand-mark">B</div>
+      <div class="brand-name">BINUS <span>SPORTS</span></div>
+      <p class="eyebrow">SPORTS FACILITY BOOKING SYSTEM</p>
+      <h1>Make time<br><span>for your game.</span></h1>
+      <p class="brand-copy">Find a court, choose your time, and get ready to play. Your campus sports facilities, all in one place.</p>
+      <div class="login-decoration">
+        <div class="court-line court-one"></div><div class="court-line court-two"></div>
+        <div class="court-circle"></div>
+      </div>
+      <p class="login-footnote">A student project prototype · BINUS @Malang</p>
+    </section>
+    <section class="login-panel">
+      <form id="loginForm" class="login-card">
+        <p class="eyebrow purple">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Use one of the demo accounts to explore the system.</p>
+        <label for="loginEmail">BINUS email</label>
+        <input id="loginEmail" type="email" autocomplete="username" value="student@binus.ac.id" required>
+        <label for="loginPassword">Password</label>
+        <div class="password-wrap">
+          <input id="loginPassword" type="password" autocomplete="current-password" value="student123" required>
+          <button type="button" class="show-password" id="togglePassword">Show</button>
+        </div>
+        <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <div class="demo-box">
+          <strong>Demo accounts</strong>
+          <button type="button" class="demo-account" data-email="student@binus.ac.id" data-password="student123"><span>Student</span><small>student@binus.ac.id</small></button>
+          <button type="button" class="demo-account" data-email="lecturer@binus.ac.id" data-password="lecturer123"><span>Lecturer</span><small>lecturer@binus.ac.id</small></button>
+          <button type="button" class="demo-account" data-email="staff@binus.ac.id" data-password="staff123"><span>Staff</span><small>staff@binus.ac.id</small></button>
+          <button type="button" class="demo-account" data-email="admin@binus.ac.id" data-password="admin123"><span>Administrator</span><small>admin@binus.ac.id</small></button>
+        </div>
+        <p class="tiny-note">Prototype only. Do not enter your real BINUS password.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">B</div><div><b>BINUS <span>SPORTS</span></b><small>FACILITY BOOKING</small></div></div>
+      <div class="profile-mini"><div class="avatar" id="sideAvatar">S</div><div><strong id="sideName">Student User</strong><small id="sideRole">Student</small></div></div>
+      <nav class="nav-menu">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="facilities"><span>⌂</span> Sports Facilities</button>
+        <button class="nav-link" data-page="booking"><span>＋</span> Book a Facility</button>
+        <button class="nav-link" data-page="mybookings"><span>▤</span> My Bookings</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Booking History</button>
+        <div id="adminNav" class="hidden">
+          <p class="nav-label">ADMINISTRATION</p>
+          <button class="nav-link" data-page="manage"><span>⚙</span> Manage Facilities</button>
+          <button class="nav-link" data-page="schedules"><span>▦</span> Manage Schedules</button>
+          <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><b>Need help?</b><small>Contact your facility administrator.</small></div>
+        <button class="nav-link logout" id="logoutBtn"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">BINUS Sports <span>/</span> <b id="breadcrumbPage">Dashboard</b></div>
+        <div class="topbar-right"><span class="campus-tag">BINUS @MALANG</span><div class="avatar top-avatar" id="topAvatar">S</div></div>
+      </header>
+      <div class="content">
+        <section id="page-dashboard" class="page active">
+          <div class="welcome-row"><div><p class="eyebrow purple">YOUR SPORTS SPACE</p><h1>Good day, <span id="welcomeName">Student</span> 👋</h1><p class="muted">Ready to get moving? Here's what's happening today.</p></div><button class="primary-btn" data-go="booking">＋ New booking</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon lavender">▤</div><p>My bookings</p><strong id="statBookings">0</strong><small>All your reservations</small></article>
+            <article class="stat-card"><div class="stat-icon mint">✓</div><p>Confirmed</p><strong id="statConfirmed">0</strong><small>Upcoming reservations</small></article>
+            <article class="stat-card"><div class="stat-icon peach">⌂</div><p>Sports facilities</p><strong>4</strong><small>Available facility types</small></article>
+            <article class="stat-card"><div class="stat-icon blue">◷</div><p>Operating hours</p><strong>06–19</strong><small>Every day · 6 AM–7 PM</small></article>
+          </div>
+          <div class="section-heading"><div><h2>Explore facilities</h2><p class="muted">Choose the perfect court for your next game.</p></div><button class="text-btn" data-go="facilities">View all facilities →</button></div>
+          <div id="dashboardFacilities" class="facility-grid"></div>
+          <div class="section-heading upcoming-heading"><div><h2>Upcoming bookings</h2><p class="muted">Your next scheduled activities.</p></div><button class="text-btn" data-go="mybookings">See all →</button></div>
+          <div id="dashboardBookings" class="table-wrap"></div>
+        </section>
+
+        <section id="page-facilities" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">FIND YOUR COURT</p><h1>Sports facilities</h1><p class="muted">Explore the sports spaces available on campus.</p></div></div>
+          <div class="filter-row"><input id="facilitySearch" placeholder="Search facilities..." aria-label="Search facilities"><select id="facilityFilter"><option value="all">All facilities</option><option value="Available">Available</option><option value="Maintenance">Maintenance</option></select></div>
+          <div id="allFacilities" class="facility-grid"></div>
+        </section>
+
+        <section id="page-booking" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">RESERVE YOUR TIME</p><h1>Book a facility</h1><p class="muted">Complete the form to reserve a sports facility.</p></div></div>
+          <div class="booking-layout">
+            <form id="bookingForm" class="panel booking-form">
+              <h2>Booking details</h2><p class="muted">Fields marked with * are required.</p>
+              <label for="facilitySelect">Sports facility *</label><select id="facilitySelect" required></select>
+              <div class="two-col"><div><label for="bookingDate">Booking date *</label><input id="bookingDate" type="date" required></div><div><label for="participantCount">Number of players</label><input id="participantCount" type="number" min="1" max="30" value="4"></div></div>
+              <div class="two-col"><div><label for="startTime">Start time *</label><select id="startTime" required></select></div><div><label for="endTime">End time *</label><select id="endTime" required></select></div></div>
+              <label for="bookingNotes">Notes (optional)</label><textarea id="bookingNotes" rows="3" placeholder="Add a note for the facility team..."></textarea>
+              <div class="info-strip">ⓘ Operating hours: 06:00 AM – 07:00 PM. Reservations are checked for overlapping schedules.</div>
+              <div id="bookingMessage" class="form-message"></div>
+              <button class="primary-btn full" type="submit">Check availability & book <span>→</span></button>
+            </form>
+            <aside class="panel booking-aside"><div class="aside-art">🏀</div><h3>Make your game happen.</h3><p class="muted">Choose an available date and time. Your booking confirmation and Booking ID will appear after a successful reservation.</p><div class="aside-rule"></div><div class="aside-detail"><span>Operating hours</span><b>06:00 – 19:00</b></div><div class="aside-detail"><span>Booking status</span><b class="green-text">Confirmed after validation</b></div><div class="aside-detail"><span>Booking ID</span><b>Generated automatically</b></div></aside>
+          </div>
+        </section>
+
+        <section id="page-mybookings" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">YOUR RESERVATIONS</p><h1>My bookings</h1><p class="muted">Review or cancel your active reservations.</p></div></div>
+          <div id="myBookingsTable" class="table-wrap"></div>
+        </section>
+
+        <section id="page-history" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">PAST ACTIVITY</p><h1>Booking history</h1><p class="muted">A record of your previous and current reservations.</p></div></div>
+          <div id="historyTable" class="table-wrap"></div>
+        </section>
+
+        <section id="page-manage" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">ADMINISTRATION</p><h1>Manage facilities</h1><p class="muted">Update facility operational status.</p></div></div>
+          <div id="manageFacilities" class="panel"></div>
+        </section>
+
+        <section id="page-schedules" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">ADMINISTRATION</p><h1>Manage schedules</h1><p class="muted">View all reservations and their schedule.</p></div></div>
+          <div id="allSchedules" class="table-wrap"></div>
+        </section>
+
+        <section id="page-reports" class="page">
+          <div class="page-heading"><div><p class="eyebrow purple">INSIGHTS & ANALYTICS</p><h1>Reservation reports</h1><p class="muted">Monitor daily reservations and facility utilization.</p></div></div>
+          <div class="filter-row"><label for="reportMonth">Select month</label><input id="reportMonth" type="month"></div>
+          <div id="reportSummary" class="stats-grid"></div>
+          <div class="panel report-panel"><h2>Facility utilization</h2><div id="utilizationBars"></div></div>
+          <div class="section-heading"><h2>Reservation records</h2><button class="secondary-btn" id="exportReport">↓ Export CSV</button></div>
+          <div id="reportTable" class="table-wrap"></div>
+        </section>
+      </div>
+      <footer class="footer"><span>BINUS Sports Facility Booking System</span><span>Student project prototype · Not an official BINUS service</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="confirmModal" class="modal hidden"><div class="modal-card"><div class="modal-icon">✓</div><h2>Booking confirmed!</h2><p class="muted">Your reservation has been successfully created.</p><div id="confirmationDetails" class="confirmation-details"></div><button class="primary-btn full" id="closeConfirmation">Done</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
